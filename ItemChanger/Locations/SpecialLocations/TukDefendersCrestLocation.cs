@@ -58,6 +58,7 @@ namespace ItemChanger.Locations.SpecialLocations
             };
 
             convoChoice.SetActions(
+                new Lambda(() => PlayerData.instance.SetBool(nameof(PlayerData.tukMet), true)),
                 new SetBoolValue{ boolVariable = fsm.FsmVariables.FindFsmBool("Give Egg"), boolValue = false },
                 new DelegateBoolTest(ShouldGiveItem, FsmEvent.GetFsmEvent("DUNG"), null)
             );
