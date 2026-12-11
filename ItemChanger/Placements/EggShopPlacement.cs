@@ -3,6 +3,7 @@ using HutongGames.PlayMaker.Actions;
 using ItemChanger.Extensions;
 using ItemChanger.FsmStateActions;
 using ItemChanger.Locations;
+using ItemChanger.Modules;
 
 namespace ItemChanger.Placements
 {
@@ -107,7 +108,8 @@ namespace ItemChanger.Placements
             FsmState spawn = jijiFsm.GetState("Spawn");
 
             convoChoice.SetActions(
-                convoChoice.Actions[1] // AudioPlayerOneShot, all other actions trigger alternate conversations
+                convoChoice.Actions[1], // AudioPlayerOneShot, all other actions trigger alternate conversations
+                new Lambda(() => PlayerData.instance.SetBool(nameof(PlayerData.jijiMet), true))
             );
             convoChoice.AddTransition(FsmEvent.Finished, greet); // Always display the Jiji:GREET convo
 
